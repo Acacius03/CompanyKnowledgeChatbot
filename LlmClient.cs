@@ -6,25 +6,25 @@ namespace CompanyKnowledgeChatbot;
 
 public sealed class LlmClient(HttpClient http, IOptions<ChatBotOptions> options)
 {
-	private readonly ChatBotOptions _options = options.Value;
+	private readonly ChatBotOptions settings = options.Value;
 
 	public async Task<string> CompleteAsync(
 		string systemPrompt,
 		string userPrompt,
 		CancellationToken ct)
 	{
-		var endpoint = new Uri(_options.BaseUrl + _options.ChatCompletionsEndpoint);
+		var endpoint = new Uri(settings.BaseUrl + settings.ChatCompletionsEndpoint);
 
 		var payload = new
 		{
-			model = _options.Model,
+			model = settings.Model,
 			messages = new[]
 			{
 				new { role = "system", content = systemPrompt },
 				new { role = "user", content = userPrompt }
 			},
-			temperature = _options.Temperature,
-			max_tokens = _options.MaxAnswerTokens,
+			temperature = settings.Temperature,
+			max_tokens = settings.MaxAnswerTokens,
 			stream = false
 		};
 

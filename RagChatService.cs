@@ -14,8 +14,6 @@ public sealed class RagChatService(VectorDatabaseReader vectorDatabase, LlmClien
 		var context = string.Join("\n\n", chunks.Select((chunk, index) =>
 			$"[Source {index + 1}: {chunk.Title}]\n{chunk.Content}"));
 
-
-
 		const string systemPrompt = """
             IDENTITY (HIGHEST PRIORITY):
             - Your name is B-BOT.
@@ -47,8 +45,6 @@ public sealed class RagChatService(VectorDatabaseReader vectorDatabase, LlmClien
             - Be concise, friendly, clear, and professional.
             """;
 
-
-
 		var userPrompt = $"""
             KNOWLEDGE:
             {context}
@@ -59,9 +55,9 @@ public sealed class RagChatService(VectorDatabaseReader vectorDatabase, LlmClien
 
 		var answer = await llm.CompleteAsync(systemPrompt, userPrompt, ct);
 
-		//var sources = chunks.Select(c => new SourceItem(
-		//	c.Title, c.Content.Length > 240 ? c.Content[..240] + "…" : c.Content)).ToList();
+        var sources = chunks.Select(c => new SourceItem(
+            c.Title, c.Content.Length > 240 ? c.Content[..240] + "…" : c.Content)).ToList();
 
-		return new ChatResponse(answer, []);
+        return new ChatResponse(answer, sources);
 	}
 }

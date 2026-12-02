@@ -16,6 +16,5 @@ public class ChatBotOptions
 
 	public string Model { get; set; } = string.Empty;
 	public string ModelHost { get; set; } = "127.0.0.1";
-	public int ModelPort { get; set; } = 8081;
-	public uint MaxContextSize { get; set; } = 4096;
+	public int ModelPort { get; set; } = 8080;
 }

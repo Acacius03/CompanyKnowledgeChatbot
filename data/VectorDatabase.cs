@@ -31,7 +31,7 @@ internal static class VectorDatabase
 
 	public static string GetConnectionString(IConfiguration config, SqliteOpenMode mode)
 	{
-		var dbPath = config.GetConnectionString("VectorDb");
+		var dbPath = config.GetConnectionString("VectorDB");
 
 		ArgumentException.ThrowIfNullOrWhiteSpace(dbPath);
 
