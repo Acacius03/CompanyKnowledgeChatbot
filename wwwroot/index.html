@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Company Knowledge Assistant</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">K</div><span>Knowledge Hub</span></div>
+      <button id="newChat" class="new-chat">＋ New conversation</button>
+      <div class="sidebar-note">Company knowledge assistant</div>
+      <div class="sidebar-footer"><span class="status-dot"></span> Local AI assistant</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><strong>Company Assistant</strong><div class="subheading">Answers grounded in company documents</div></div>
+        <div class="privacy"><span class="status-dot"></span> Private knowledge base</div>
+      </header>
+      <section id="messages" class="messages">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <h1>How can I help you?</h1>
+          <p>Ask a question about company policies, processes, or internal documentation.</p>
+          <div class="suggestions">
+            <button class="suggestion">What is the annual leave policy?</button>
+            <button class="suggestion">How do I request IT support?</button>
+            <button class="suggestion">Where can I find the expense policy?</button>
+          </div>
+        </div>
+      </section>
+      <form id="chatForm" class="composer">
+        <textarea id="question" rows="1" placeholder="Ask a question about company knowledge..." maxlength="4000"></textarea>
+        <button id="send" type="submit" aria-label="Send message">↑</button>
+        <div class="composer-hint">AI-generated answers may need verification. Check cited source documents.</div>
+      </form>
+    </main>
+  </div>
+  <script src="/js/chat.js"></script>
+</body>
+</html>
